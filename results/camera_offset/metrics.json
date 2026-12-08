@@ -1,0 +1,26 @@
+{
+  "scope": "Estimate one additive camera angle offset on the first 20 s; test later native frames.\nRequires Stage 12.3 phone_camera_trial.py output (analyze --no-sim).\nNot independent-session validation; phone reference is approximate.\n",
+  "offset_deg": -7.579465653954483,
+  "fit_rows": 151,
+  "test_rows": 289,
+  "fit_interval_s": [
+    0,
+    20
+  ],
+  "before": {
+    "rows": 289,
+    "rmse": 6.011577659530711,
+    "mae": 5.252361358692749,
+    "correlation": 0.9983633104187517,
+    "within_5deg_percent": 54.325259515570934,
+    "within_10deg_percent": 90.3114186851211
+  },
+  "after": {
+    "rows": 289,
+    "rmse": 3.201817555839116,
+    "mae": 2.6611785305886753,
+    "correlation": 0.997568475570068,
+    "within_5deg_percent": 84.08304498269896,
+    "within_10deg_percent": 100.0
+  }
+}

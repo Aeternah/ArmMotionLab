@@ -1,0 +1,24 @@
+<mujoco model="spatial_upper_limb">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.80665" integrator="implicitfast"/>
+  <visual><global offwidth="640" offheight="480"/></visual>
+  <default><joint damping="0.8" armature="0.02"/><geom contype="0" conaffinity="0"/></default>
+  <worldbody>
+    <light pos="1 -1 2.5" dir="-1 1 -1"/>
+    <geom type="plane" size="1 1 .05" rgba=".2 .22 .25 1"/>
+    <camera name="overview" pos="1.25 -1.65 1.65" xyaxes="0.797 0.604 0 -0.22 0.29 0.93"/>
+    <body name="upper_arm" pos="0 0 1.4">
+      <joint name="shoulder" type="ball" limited="false"/>
+      <geom type="capsule" fromto="0 0 0 0 0 -.30" size=".042" density="1050" rgba=".2 .5 .8 1"/>
+      <geom type="sphere" size=".045" mass=".01" rgba=".8 .8 .8 1"/>
+      <body name="forearm" pos="0 0 -.30">
+        <joint name="elbow" type="hinge" axis="0 1 0" limited="true" range="0 2.62" damping=".5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -.26" size=".034" density="1070" rgba=".9 .52 .23 1"/>
+        <site name="wrist_imu" pos="0 0 -.23" size=".025" rgba=".9 .15 .15 1"/>
+        <site name="wrist" pos="0 0 -.26" size=".01"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator><position name="elbow_servo" joint="elbow" kp="100" kv="7" forcelimited="true" forcerange="-30 30"/></actuator>
+  <sensor><accelerometer name="imu_accel" site="wrist_imu"/><gyro name="imu_gyro" site="wrist_imu"/></sensor>
+</mujoco>

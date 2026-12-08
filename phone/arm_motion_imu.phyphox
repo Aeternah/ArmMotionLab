@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<phyphox version="1.15">
+  <title>Arm Motion Lab IMU</title>
+  <category>Arm Motion Lab</category>
+  <description>Simultaneous acceleration with g and angular velocity. Separate original time streams; requested 100 Hz.</description>
+  <data-containers>
+    <container size="0">at</container>
+    <container size="0">ax</container>
+    <container size="0">ay</container>
+    <container size="0">az</container>
+    <container size="0">wt</container>
+    <container size="0">wx</container>
+    <container size="0">wy</container>
+    <container size="0">wz</container>
+  </data-containers>
+  <input>
+    <sensor type="accelerometer" rate="100" rateStrategy="request">
+      <output component="t">at</output>
+      <output component="x">ax</output>
+      <output component="y">ay</output>
+      <output component="z">az</output>
+    </sensor>
+    <sensor type="gyroscope" rate="100" rateStrategy="request">
+      <output component="t">wt</output>
+      <output component="x">wx</output>
+      <output component="y">wy</output>
+      <output component="z">wz</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="Accelerometer">
+      <graph label="Accelerometer X" labelX="Time (s)" labelY="X (m/s^2)">
+        <input axis="x">at</input>
+        <input axis="y">ax</input>
+      </graph>
+      <graph label="Accelerometer Y" labelX="Time (s)" labelY="Y (m/s^2)">
+        <input axis="x">at</input>
+        <input axis="y">ay</input>
+      </graph>
+      <graph label="Accelerometer Z" labelX="Time (s)" labelY="Z (m/s^2)">
+        <input axis="x">at</input>
+        <input axis="y">az</input>
+      </graph>
+    </view>
+    <view label="Gyroscope">
+      <graph label="Gyroscope X" labelX="Time (s)" labelY="X (rad/s)">
+        <input axis="x">wt</input>
+        <input axis="y">wx</input>
+      </graph>
+      <graph label="Gyroscope Y" labelX="Time (s)" labelY="Y (rad/s)">
+        <input axis="x">wt</input>
+        <input axis="y">wy</input>
+      </graph>
+      <graph label="Gyroscope Z" labelX="Time (s)" labelY="Z (rad/s)">
+        <input axis="x">wt</input>
+        <input axis="y">wz</input>
+      </graph>
+    </view>
+  </views>
+  <export>
+    <set name="Accelerometer">
+      <data name="time_s">at</data>
+      <data name="ax">ax</data>
+      <data name="ay">ay</data>
+      <data name="az">az</data>
+    </set>
+    <set name="Gyroscope">
+      <data name="time_s">wt</data>
+      <data name="wx">wx</data>
+      <data name="wy">wy</data>
+      <data name="wz">wz</data>
+    </set>
+  </export>
+</phyphox>

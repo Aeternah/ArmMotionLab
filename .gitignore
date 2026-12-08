@@ -1,0 +1,56 @@
+# Python and IDE
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.log
+# Local and historical files
+/.local_archive/
+*.bak
+*.bak.*
+*.tmp
+*.swp
+/README.release.md
+/gitignore.release
+/README_stage*.md
+/hardware/ArmMotionIMU/README_stage*.md
+/hardware/ArmMotionIMU_backup/
+# Models and data from external sources; never upload private recordings
+/models/*.task
+/datasets/
+/config/imu_profile.json
+*.zip
+*.avi
+*.mp4
+*.npz
+# Outputs, except the published aggregate and the fixed benchmark settings
+/results/*
+!/results/camera_offset/
+/results/camera_offset/*
+!/results/camera_offset/metrics.json
+!/results/tnt15/
+/results/tnt15/*
+!/results/tnt15/benchmark/
+/results/tnt15/benchmark/*
+!/results/tnt15/benchmark/frozen_config.json
+# KiCad local files
+*.kicad_prl
+*.lck
+~*.lck
+*-backups/
+*.kicad_sch-bak
+/hardware/ArmMotionIMU/actual.xml
+*.part
+/hardware/ArmMotionIMU/README.release.md
+*.pem
+*.key

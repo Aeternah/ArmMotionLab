@@ -1,0 +1,29 @@
+reference,value,footprint
+J1,USB Micro-B,Connector_USB:USB_Micro-B_Molex-105017-0001
+U3,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5
+C1,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric
+C2,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric
+U1,STM32F103C8T6,Package_QFP:LQFP-48_7x7mm_P0.5mm
+U2,MPU-6050,Sensor_Motion:InvenSense_QFN-24_4x4mm_P0.5mm
+Y1,8 MHz (CL 12pF target),Crystal:Crystal_HC49-U_Vertical
+C3,18pF C0G (initial),Capacitor_SMD:C_0603_1608Metric
+C4,18pF C0G (initial),Capacitor_SMD:C_0603_1608Metric
+R1,10k,Resistor_SMD:R_0603_1608Metric
+R2,10k,Resistor_SMD:R_0603_1608Metric
+R3,10k,Resistor_SMD:R_0603_1608Metric
+C5,100nF,Capacitor_SMD:C_0603_1608Metric
+J2,SWD 1x5 (custom pinout),Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical
+R4,1.5k 1%,Resistor_SMD:R_0603_1608Metric
+C6,100nF VDD1,Capacitor_SMD:C_0603_1608Metric
+C7,100nF VDD2,Capacitor_SMD:C_0603_1608Metric
+C8,100nF VDD3,Capacitor_SMD:C_0603_1608Metric
+C9,10uF bulk,Capacitor_SMD:C_0603_1608Metric
+C10,100nF VBAT,Capacitor_SMD:C_0603_1608Metric
+C11,100nF VDDA,Capacitor_SMD:C_0603_1608Metric
+C12,1uF VDDA,Capacitor_SMD:C_0603_1608Metric
+C13,100nF VDD,Capacitor_SMD:C_0603_1608Metric
+C14,10nF VLOGIC,Capacitor_SMD:C_0603_1608Metric
+C15,100nF REGOUT,Capacitor_SMD:C_0603_1608Metric
+C16,2.2nF / 50V CPOUT,Capacitor_SMD:C_0603_1608Metric
+R5,4.7k,Resistor_SMD:R_0603_1608Metric
+R6,4.7k,Resistor_SMD:R_0603_1608Metric

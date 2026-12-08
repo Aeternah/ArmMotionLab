@@ -1,0 +1,28 @@
+<mujoco model="planar_upper_limb">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.80665" integrator="implicitfast"/>
+  <default>
+    <joint damping="0.15" armature="0.002" limited="true"/>
+    <geom friction="0.8 0.02 0.001" rgba="0.20 0.52 0.73 1"/>
+  </default>
+  <worldbody>
+    <light name="overhead" pos="0 0 2"/>
+    <body name="upper_arm" pos="0 0 1.4">
+      <joint name="shoulder" type="hinge" axis="0 1 0" range="-1.0 1.0"/>
+      <geom name="upper_bone" type="capsule" fromto="0 0 0 0 0 -0.30" size="0.042" density="1050"/>
+      <body name="forearm" pos="0 0 -0.30">
+        <joint name="elbow" type="hinge" axis="0 1 0" range="-0.01 2.4" damping="0.12"/>
+        <geom name="forearm_bone" type="capsule" fromto="0 0 0 0 0 -0.26" size="0.034" density="1070" rgba="0.86 0.49 0.25 1"/>
+        <site name="wrist_imu" pos="0 0 -0.23" size="0.021" rgba="0.9 0.1 0.1 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="shoulder_servo" joint="shoulder" kp="180" kv="18"/>
+    <position name="elbow_servo" joint="elbow" kp="100" kv="7"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="imu_accel" site="wrist_imu"/>
+    <gyro name="imu_gyro" site="wrist_imu"/>
+  </sensor>
+</mujoco>
